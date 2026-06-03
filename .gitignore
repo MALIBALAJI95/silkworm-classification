@@ -1,3 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv311/
+
+# Editor directories
+.vscode/
+.idea/
+
+# Archive and generated outputs
+archive/
+outputs/
+
+# Data and models (optional: keep if you don't want large files in git)
+# data/
+# models/
+
+# OS files
+.DS_Store
+Thumbs.db
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
