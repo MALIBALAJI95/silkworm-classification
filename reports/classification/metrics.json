@@ -1,0 +1,49 @@
+{
+  "dataset": {},
+  "model": "models\\silkworm_model.h5",
+  "test_dir": "data\\Test",
+  "image_size": 224,
+  "batch": 32,
+  "accuracy": 0.9,
+  "precision": 1.0,
+  "recall": 0.8,
+  "f1": 0.8888888888888888,
+  "confusion_matrix": [
+    [
+      50,
+      0
+    ],
+    [
+      10,
+      40
+    ]
+  ],
+  "confusion_matrix_png": "reports\\classification\\confusion_matrix.png",
+  "classification_report": {
+    "Healthy": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 50.0
+    },
+    "Diseased": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 50.0
+    },
+    "accuracy": 0.9,
+    "macro avg": {
+      "precision": 0.9166666666666667,
+      "recall": 0.9,
+      "f1-score": 0.898989898989899,
+      "support": 100.0
+    },
+    "weighted avg": {
+      "precision": 0.9166666666666667,
+      "recall": 0.9,
+      "f1-score": 0.898989898989899,
+      "support": 100.0
+    }
+  }
+}

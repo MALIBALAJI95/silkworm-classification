@@ -1,7 +1,14 @@
 import numpy as np
 import tensorflow as tf
 
-from train_segmentation import unet
+import sys
+from pathlib import Path
+
+# Allow importing the segmentation training script when running tests from repo root.
+SEG_DIR = Path(__file__).resolve().parents[1] / "src" / "segmentation"
+sys.path.insert(0, str(SEG_DIR))
+
+from train_segmentation import unet  # noqa: E402
 
 
 def test_unet_build_and_forward():

@@ -67,7 +67,7 @@ def unet(input_shape=(256, 256, 3)):
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--data_dir", default="Train", help="Path to training data (expects images/ and masks/ subfolders)")
+    p.add_argument("--data_dir", default="data/smoke_seg_data", help="Path to training data (expects images/ and masks/ subfolders)")
     p.add_argument("--model_out", default="model_seg.h5", help="Where to save the best model")
     p.add_argument("--image_size", type=int, default=256)
     p.add_argument("--batch", type=int, default=8)
@@ -181,7 +181,8 @@ def main():
     history = model.fit(train_ds, validation_data=val_ds, epochs=args.epochs, callbacks=callbacks)
 
     # Save training history to JSON for reporting
-    with open("training_history_seg.json", "w") as f:
+    os.makedirs("outputs", exist_ok=True)
+    with open(os.path.join("outputs", "training_history_seg.json"), "w") as f:
         json.dump({k: [float(x) for x in v] for k, v in history.history.items()}, f)
 
     print("Training finished. Best model (by val_loss) saved to", args.model_out)

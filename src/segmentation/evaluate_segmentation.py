@@ -60,7 +60,8 @@ def main(model_path, test_dir, image_size=256):
         "mean_dice": float(np.nanmean(dices)),
         "count": len(ious),
     }
-    with open("metrics_seg.json", "w") as f:
+    os.makedirs("outputs", exist_ok=True)
+    with open(os.path.join("outputs", "metrics_seg.json"), "w") as f:
         json.dump(metrics, f, indent=2)
     print(metrics)
 
@@ -70,7 +71,7 @@ if __name__ == "__main__":
 
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True)
-    p.add_argument("--test_dir", required=True)
+    p.add_argument("--test_dir", default="data/smoke_seg_data", help="Path to test data containing images/ and masks/")
     p.add_argument("--image_size", type=int, default=256)
     args = p.parse_args()
     main(args.model, args.test_dir, args.image_size)
